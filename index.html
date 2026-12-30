@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matt Wong</title>
-<meta name="claude:search" content="Personal site of Matt Wong, an early-stage venture investor and AI builder with a Berkeley Haas MBA. The home page is a pixel-art scene of a runner in a blue cap and gold shirt with the Golden Gate Bridge and Berkeley's Campanile behind him, and three links to an overview of his investing record and the tools he has built, a deals page listing companies with founders and websites, and a weekly update section. Styled like a handheld role-playing game, with three color options to preview. Also a portfolio site, personal homepage or investor profile.">
+<meta name="claude:search" content="Personal site of Matt Wong, an early-stage venture investor and AI builder with a Berkeley Haas MBA. The home page is a pixel-art scene of a runner in a blue cap and gold shirt with the Golden Gate Bridge and Berkeley's Campanile behind him, and three links to an overview of his investing record and the tools he has built, a deals page listing companies with founders and websites, and a weekly update section. Styled like a handheld role-playing game. Also a portfolio site, personal homepage or investor profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +55,7 @@ body.at-home .top .wrap{justify-content:center}
 .home{display:none;position:relative;height:calc(100% - 56px);min-height:500px;overflow:hidden;background:var(--bg)}
 .home.on{display:block}
 .home canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
-.hud{position:absolute;left:0;right:0;bottom:78px;display:flex;flex-direction:column;gap:12px;align-items:center;padding:0 14px}
+.hud{position:absolute;left:0;right:0;bottom:36px;display:flex;flex-direction:column;gap:12px;align-items:center;padding:0 14px}
 .who{background:var(--panel);border:4px solid var(--line);box-shadow:4px 4px 0 var(--shade);padding:15px 21px;display:grid;gap:9px;align-content:center;text-align:center;justify-items:center}
 .who b{font-family:var(--display);font-weight:400;font-size:1rem}
 .who span{font-family:var(--display);font-size:.69rem;line-height:1.6;color:var(--glow);text-transform:uppercase}
@@ -241,20 +241,11 @@ body.at-home .top .wrap{justify-content:center}
 </main>
 
 <style>
-.foot{border-top:4px solid var(--line);padding:18px 0 96px;color:var(--mute);font-size:.9rem}
+.foot{border-top:4px solid var(--line);padding:18px 0 30px;color:var(--mute);font-size:.9rem}
 body.at-home .foot{display:none}
-.pick{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 20px);background:#111;border:2px solid #ffc533;padding:7px 9px}
-.pick span{font:400 .44rem "Press Start 2P",monospace;text-transform:uppercase;color:#ffc533;margin-right:4px}
-.pick button{font:400 .44rem "Press Start 2P",monospace;text-transform:uppercase;color:#d8d5e2;background:none;border:2px solid #555;padding:8px 8px;cursor:pointer}
-.pick button[aria-pressed="true"]{color:#111;background:#ffc533;border-color:#ffc533}
 </style>
 <footer class="foot"><div class="wrap">Matt Wong &middot; San Francisco</div></footer>
-<div class="pick" role="group" aria-label="Color preview">
-  <span>Color preview</span>
-  <button type="button" data-p="1" aria-pressed="true">Sunset</button>
-  <button type="button" data-p="2" aria-pressed="false">Night</button>
-  <button type="button" data-p="3" aria-pressed="false">Daylight</button>
-</div>
+
 
 <script>
 (function(){
@@ -371,7 +362,7 @@ body.at-home .foot{display:none}
     b.addEventListener('click',function(){var p=b.getAttribute('data-p');color(p);set('mw-color',p)});
   });
   window.addEventListener('hashchange',show);
-  color(get('mw-color')||'1');
+  color('1');
   show();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(view==='home'){size();draw()}});
 })();
