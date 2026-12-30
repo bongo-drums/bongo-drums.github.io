@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Wong</title>
+<meta name="claude:search" content="Personal site of Matt Wong, an early-stage venture investor and AI builder with a Berkeley Haas MBA. The home page is a pixel-art scene of a runner in a blue cap and gold shirt with the Golden Gate Bridge and Berkeley's Campanile behind him, and three links to an overview of his investing record and the tools he has built, a deals page listing companies with founders and websites, and a weekly update section. Styled like a handheld role-playing game, with three color options to preview. Also a portfolio site, personal homepage or investor profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* Plan: handheld pixel RPG. Home is one full scene (runner, Golden Gate Bridge, Campanile) with three boxed links, the way Lightspeed uses one picture as the menu. Inner pages are calm single-color paper with thick dark borders. Three colorways on body[data-p]: 1 sunset paper, 2 night, 3 daylight white. */
+:root{color-scheme:light;--bg:#f7efe1;--panel:#fffaf0;--line:#2a2630;--ink:#2a2630;--soft:#4a4450;--mute:#7a7280;--glow:#d2452f;--start:#1f4e9c;--shade:rgba(42,38,48,.22);
+--display:"Press Start 2P","Courier New",monospace;--body:"Pixelify Sans","Trebuchet MS",sans-serif}
+body[data-p="2"]{color-scheme:dark;--bg:#15172b;--panel:#1f2242;--line:#e9e4d2;--ink:#f3eedd;--soft:#d2cdbb;--mute:#9c98ac;--glow:#ffc533;--start:#7fb2ff;--shade:rgba(0,0,0,.45)}
+body[data-p="3"]{--bg:#f4f5f2;--panel:#fff;--line:#1d2330;--ink:#1d2330;--soft:#414858;--mute:#6f7686;--glow:#0b4fa8;--start:#b97a00;--shade:rgba(29,35,48,.2)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.45}
+a{color:var(--ink);text-decoration-color:var(--glow);text-underline-offset:3px}a:hover{color:var(--glow)}
+:focus-visible{outline:3px solid var(--start);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+.label{font-family:var(--display);font-size:.56rem;line-height:1.7;text-transform:uppercase;color:var(--mute);margin:0}
+.view{display:none;padding:30px 0 64px}.view.on{display:block}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-p="1">
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:4px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:52px;padding-top:8px;padding-bottom:8px}
+.mark{font-family:var(--display);font-size:.66rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:10px;height:10px;background:var(--glow);display:block}
+.menu{display:flex;gap:2px}
+.menu a{font-family:var(--display);font-size:.56rem;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:9px 8px 9px 20px;position:relative;white-space:nowrap}
+.menu a.on::before{content:"";position:absolute;left:6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:8px solid var(--glow)}
+body.at-home .menu{display:none}
+.mk-home{display:none}body.at-home .mk-home{display:inline}body.at-home .mk-in{display:none}
+body.at-home .top .wrap{justify-content:center}
+@media (max-width:520px){.menu{width:100%}.menu a{font-size:.5rem;padding-left:18px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#home"><i></i><span class="mk-home">MATT WONG</span><span class="mk-in">MAIN HOMEPAGE</span></a>
+    <nav class="menu" aria-label="Pages">
+      <a href="#overview" data-v="overview">Overview</a>
+      <a href="#deals" data-v="deals">Deals</a>
+      <a href="#weekly" data-v="weekly">Weekly update</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.home{display:none;position:relative;height:calc(100% - 56px);min-height:500px;overflow:hidden;background:var(--bg)}
+.home.on{display:block}
+.home canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.hud{position:absolute;left:0;right:0;bottom:78px;display:flex;flex-direction:column;gap:12px;align-items:center;padding:0 14px}
+.who{background:var(--panel);border:4px solid var(--line);box-shadow:4px 4px 0 var(--shade);padding:15px 21px;display:grid;gap:9px;align-content:center;text-align:center;justify-items:center}
+.who b{font-family:var(--display);font-weight:400;font-size:1rem}
+.who span{font-family:var(--display);font-size:.69rem;line-height:1.6;color:var(--glow);text-transform:uppercase}
+.go{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
+.go a{display:flex;align-items:center;gap:10px;background:var(--panel);border:4px solid var(--line);box-shadow:4px 4px 0 var(--shade);padding:21px 21px;font-family:var(--display);font-size:.9rem;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+.go a::before{content:"";border:6px solid transparent;border-left:8px solid var(--glow);margin-right:-4px}
+.go a:hover,.go a:focus-visible{background:var(--glow);color:var(--panel)}
+.go a:hover::before,.go a:focus-visible::before{border-left-color:var(--panel)}
+@media (max-width:640px){.go{flex-direction:column;width:100%;max-width:450px;gap:10px}.go a{padding:16px 18px;font-size:.8rem}.who{width:100%;max-width:450px;padding:12px 14px}.who span{font-size:.56rem}.who{text-align:center;justify-items:center}}
+</style>
+<section class="home on" id="v-home" aria-label="Home">
+  <canvas id="scene" width="240" height="120" role="img" aria-label="Pixel art: a runner in a blue cap and gold shirt runs along a trail. Behind him are the Golden Gate Bridge over the bay and Berkeley's Campanile tower on a hill."></canvas>
+  <div class="hud">
+    <div class="who"><b>MATT WONG</b><span>Early-stage investor, AI builder &amp; ultramarathoner</span></div>
+    <nav class="go" aria-label="Start here">
+      <a href="#overview">Overview</a>
+      <a href="#deals">Deals</a>
+      <a href="#weekly">Weekly update</a>
+    </nav>
+  </div>
+</section>
+
+<main class="wrap">
+
+<style>
+.hero{display:grid;gap:14px;background:var(--panel);border:4px solid var(--line);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 6px var(--mute),6px 6px 0 var(--shade);padding:22px 22px 30px;position:relative}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,5.4vw,2.1rem);line-height:1.3}
+.hero .sub{font-family:var(--display);font-size:clamp(.5rem,1.9vw,.7rem);line-height:1.7;text-transform:uppercase;color:var(--glow);margin:0}
+.hero .pitch{max-width:52ch;margin:0;font-size:clamp(1.1rem,2.6vw,1.3rem);min-height:4.4em}
+.hero .reach{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:1rem}
+.hero::after{content:"";position:absolute;right:18px;bottom:12px;border:7px solid transparent;border-top:9px solid var(--glow);animation:blink 1s steps(2) infinite}
+.data{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px 0;border-bottom:4px dotted var(--line)}
+.data div{background:var(--panel);border:4px solid var(--line);box-shadow:4px 4px 0 var(--shade);padding:16px}
+.data b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,3.4vw,1.7rem);line-height:1.4;font-variant-numeric:tabular-nums;color:var(--glow)}
+.data span{display:block;margin-top:6px;font-size:.94rem;color:var(--soft);line-height:1.3}
+@media (max-width:640px){.data{grid-template-columns:1fr}.data div{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px}.data span{margin:0}}
+</style>
+<section class="view" id="v-overview">
+  <div class="hero">
+    <p class="label">Player 1 &middot; San Francisco</p>
+    <h1>Matt Wong</h1>
+    <p class="sub">Early-stage investor, AI builder &amp; ultramarathoner</p>
+    <p class="reach"><a href="mailto:matt.wong1736@gmail.com">matt.wong1736@gmail.com</a><a href="tel:+15103313008">510-331-3008</a><a href="https://www.linkedin.com/in/mattwong1736/" rel="noopener">LinkedIn</a></p>
+    <p class="pitch" id="pitch">Startup operator turned early-stage investor. Deep networks across Berkeley, accelerators and early-stage funds.</p>
+  </div>
+
+  <div class="data" aria-label="Key data">
+    <div><b>4</b><span>early-stage investments sourced, diligenced and closed</span></div>
+    <div><b>5+</b><span>companies brought to investment committee</span></div>
+    <div><b>25+</b><span>accelerators and pre-seed funds in my deal flow network</span></div>
+  </div>
+
+<style>
+.cols{display:grid;grid-template-columns:180px 1fr;gap:10px 32px;padding:24px 0;border-bottom:4px dotted var(--line)}
+.cols h2{font-family:var(--display);font-weight:400;font-size:.6rem;line-height:1.8;text-transform:uppercase;color:var(--glow);padding-top:4px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rows li{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:2px 20px;align-items:baseline}
+.rows b{font-weight:600}
+.rows span{color:var(--soft)}
+.lines{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--soft)}
+.lines .gap{margin-top:16px}
+.lines b{color:var(--ink);font-weight:600}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.rows li{grid-template-columns:1fr}}
+</style>
+  <div class="cols">
+    <h2>What I've built</h2>
+    <ul class="rows">
+      <li><b>Proprietary sourcing system</b><span>Daily sourcing platform for extraordinary founders and funds, ranked and prioritized with AI.</span></li>
+      <li><b>Relationship CRM</b><span>Active view of every company and conversation, with a platform for each partner.</span></li>
+      <li><b>Deal flow network</b><span>25+ accelerators and pre-seed funds that share deals early.</span></li>
+    </ul>
+  </div>
+
+  <div class="cols">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><b>Corazon Capital</b><span>Early-stage investing: sourcing, diligence and investment memos. Sourced <a href="http://upriver.ai/" rel="noopener">Upriver.ai</a>.</span></li>
+      <li><b>Fall Line Capital</b><span>Venture scout. Two theses in agentic commerce, two companies to committee.</span></li>
+      <li><b>Berkeley SkyDeck</b><span>Built university partnerships. Sourced <a href="http://manifest.build/" rel="noopener">manifest.build</a>, <a href="https://agentictrust.com/" rel="noopener">Agentic Trust</a> and <a href="https://cimtech.ai/" rel="noopener">CIMTech</a>.</span></li>
+      <li><b>Gametime</b><span>Strategic finance. Lead in planning through the first profitable quarter and year.</span></li>
+      <li><b>Wonolo</b><span>Strategic finance. A $160M+ raise and a $10M acquisition.</span></li>
+      <li><b>Postmates</b><span>Strategic finance. The S-1 filing and the $2Bn sale.</span></li>
+      <li><b>Citigroup</b><span>Corporate &amp; investment banking analyst. Capital raising for 10+ clients.</span></li>
+    </ul>
+  </div>
+
+  <div class="cols">
+    <h2>Education</h2>
+    <ul class="lines">
+      <li><b>MBA, Berkeley Haas</b>, 2027</li>
+      <li>President, Haas Venture Capital Club &middot; Fellow Lead, Berkeley SkyDeck</li>
+      <li class="gap"><b>BS, Business Administration, Berkeley Haas</b>, 2017</li>
+    </ul>
+  </div>
+
+  <div class="cols">
+    <h2>For fun</h2>
+    <ul class="lines">
+      <li><b>Currently training for the Jackpot 100 ultra</b></li>
+      <li>Winner of Berkeley's Backyard Ultra</li>
+      <li>Finisher at Big Alta 50K</li>
+      <li class="gap">Surfing at Ocean Beach, San Francisco</li>
+      <li>And at Pupukea on the North Shore</li>
+    </ul>
+  </div>
+
+  <div class="cols" style="border-bottom:0">
+    <h2>Contact</h2>
+    <ul class="lines"><li><a href="mailto:matt.wong1736@gmail.com">matt.wong1736@gmail.com</a></li><li><a href="tel:+15103313008">510-331-3008</a></li><li><a href="https://www.linkedin.com/in/mattwong1736/" rel="noopener">LinkedIn</a></li></ul>
+  </div>
+</section>
+
+<style>
+.head{display:grid;gap:12px;padding:6px 0 22px}
+.head h1{font-family:var(--display);font-weight:400;font-size:clamp(.95rem,3.6vw,1.5rem);line-height:1.5}
+.head p{margin:0;max-width:62ch;color:var(--soft)}
+.deals{display:grid;gap:14px;counter-reset:n}
+.deal{background:var(--panel);border:4px solid var(--line);box-shadow:4px 4px 0 var(--shade);padding:18px 20px;display:grid;grid-template-columns:190px 1fr 250px;gap:10px 26px;align-items:start;counter-increment:n}
+.deal>div:first-child::before{content:"No." counter(n,decimal-leading-zero);display:block;font-family:var(--display);font-size:.54rem;color:var(--mute);margin-bottom:8px}
+.deal h2{font-size:1.25rem;font-weight:600;line-height:1.2}
+.deal .tag{display:inline-block;margin-top:8px;font-family:var(--display);font-size:.5rem;text-transform:uppercase;background:var(--glow);color:var(--panel);padding:5px 7px 4px}
+.deal p{margin:0;color:var(--soft)}
+.deal dl{margin:0;display:grid;gap:10px;font-size:.95em}
+.deal dt{font-family:var(--display);font-size:.5rem;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.deal dd{margin:0;overflow-wrap:anywhere}
+.deal dd a{display:inline-block;margin-right:10px}
+@media (max-width:820px){.deal{grid-template-columns:1fr}.deal dl{border-top:4px dotted var(--line);padding-top:12px;grid-template-columns:1fr 1fr}}
+</style>
+<section class="view" id="v-deals">
+  <div class="head">
+    <p class="label">Deals</p>
+    <h1>Companies I'm coming across</h1>
+    <p>A running list of early-stage companies that caught my attention. Feel free to reach out to <a href="mailto:matt.wong1736@gmail.com">matt.wong1736@gmail.com</a> if you'd like an intro.</p>
+  </div>
+  <div class="deals">
+    <article class="deal">
+      <div><h2>Oja</h2><span class="tag">Consumer health</span></div>
+      <p>A gut health app designed by a gastroenterologist. You log meals and symptoms, and it builds a personal weekly plan for issues like bloating, reflux and constipation.</p>
+      <dl><div><dt>Founders</dt><dd><a href="https://www.linkedin.com/in/petertwomey7/" rel="noopener">Peter Twomey</a> <a href="https://linkedin.com/in/doctorsethi" rel="noopener">Dr. Saurabh Sethi</a></dd></div><div><dt>Website</dt><dd><a href="https://ojacare.com" rel="noopener">ojacare.com</a></dd></div></dl>
+    </article>
+    <article class="deal">
+      <div><h2>The Robot Works</h2><span class="tag">Home robotics</span></div>
+      <p>Maker of Goose, a small home robot with a long neck and a beak that works as a gripper. It is built to help around the house, starting with tidying up.</p>
+      <dl><div><dt>Founders</dt><dd><a href="https://linkedin.com/in/humphreyhu" rel="noopener">Humphrey Hu</a> <a href="https://linkedin.com/in/rich-wei" rel="noopener">Richard Wei</a></dd></div><div><dt>Website</dt><dd><a href="https://therobotworks.ai" rel="noopener">therobotworks.ai</a></dd></div></dl>
+    </article>
+    <article class="deal">
+      <div><h2>Spoodle</h2><span class="tag">Vet AI</span></div>
+      <p>An AI research assistant for veterinarians. Its product, Verum, answers clinical questions with citations from peer-reviewed veterinary literature.</p>
+      <dl><div><dt>Founders</dt><dd><a href="https://linkedin.com/in/sehertaneja" rel="noopener">Seher Taneja</a> <a href="https://linkedin.com/in/jj-von-oiste-9375b01a0" rel="noopener">JJ von Oiste</a></dd></div><div><dt>Website</dt><dd><a href="https://spoodle.ai" rel="noopener">spoodle.ai</a></dd></div></dl>
+    </article>
+    <article class="deal">
+      <div><h2>VoiceBit</h2><span class="tag">Restaurant tech</span></div>
+      <p>An AI phone agent for independent restaurants. It answers every call, takes the order and payment, and sends the ticket to the restaurant's existing register system.</p>
+      <dl><div><dt>Founders</dt><dd><a href="https://linkedin.com/in/hiteshkenjale" rel="noopener">Hitesh Kenjale</a> <a href="https://linkedin.com/in/imjaypatel12" rel="noopener">Jay Patel</a> <a href="https://linkedin.com/in/lovre-soric" rel="noopener">Lovre Soric</a></dd></div><div><dt>Website</dt><dd><a href="https://voicebit.ai" rel="noopener">voicebit.ai</a></dd></div></dl>
+    </article>
+    <article class="deal">
+      <div><h2>Jacana</h2><span class="tag">Consumer security</span></div>
+      <p>Scam protection that runs in the background across your apps and warns you before you tap, reply or send money.</p>
+      <dl><div><dt>Founders</dt><dd><a href="https://www.linkedin.com/in/nelms/" rel="noopener">Dan Nelms</a> <a href="https://linkedin.com/in/tatejarrow" rel="noopener">Tate Jarrow</a></dd></div><div><dt>Website</dt><dd><a href="https://hellojacana.com" rel="noopener">hellojacana.com</a></dd></div></dl>
+    </article>
+  </div>
+</section>
+
+<style>
+.empty{border:4px dashed var(--line);background:var(--panel);padding:34px 24px;display:grid;gap:10px;justify-items:start}
+.empty b{font-family:var(--display);font-weight:400;font-size:.8rem;line-height:1.6}
+.empty p{margin:0;color:var(--soft);max-width:56ch}
+.blink{font-family:var(--display);color:var(--start);font-size:.56rem;text-transform:uppercase;animation:blink 1.4s steps(2) infinite}
+</style>
+<section class="view" id="v-weekly">
+  <div class="head">
+    <p class="label">Weekly update</p>
+    <h1>What I'm reading and thinking</h1>
+    <p>One short post a week on companies, markets and what I learned.</p>
+  </div>
+  <div class="empty">
+    <span class="blink">No save data yet</span>
+    <b>First update coming soon</b>
+    <p>New posts will appear here, newest first.</p>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{border-top:4px solid var(--line);padding:18px 0 96px;color:var(--mute);font-size:.9rem}
+body.at-home .foot{display:none}
+.pick{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 20px);background:#111;border:2px solid #ffc533;padding:7px 9px}
+.pick span{font:400 .44rem "Press Start 2P",monospace;text-transform:uppercase;color:#ffc533;margin-right:4px}
+.pick button{font:400 .44rem "Press Start 2P",monospace;text-transform:uppercase;color:#d8d5e2;background:none;border:2px solid #555;padding:8px 8px;cursor:pointer}
+.pick button[aria-pressed="true"]{color:#111;background:#ffc533;border-color:#ffc533}
+</style>
+<footer class="foot"><div class="wrap">Matt Wong &middot; San Francisco</div></footer>
+<div class="pick" role="group" aria-label="Color preview">
+  <span>Color preview</span>
+  <button type="button" data-p="1" aria-pressed="true">Sunset</button>
+  <button type="button" data-p="2" aria-pressed="false">Night</button>
+  <button type="button" data-p="3" aria-pressed="false">Daylight</button>
+</div>
+
+<script>
+(function(){
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  var PAL={
+    '1':{sky:['#3b2a5c','#7a3f73','#c45a6e','#f08a5d','#f9c27a','#fde2a8'],orb:'#fff1c2',hill:'#4a2f5a',water:'#c9647a',spark:'#f9c27a',bridge:'#c23b22',bridge2:'#8f2a1e',stone:'#f6e6c8',stone2:'#d9b98f',dark:'#4a2f5a',tree:'#3a2a4a',grass:'#6b8a4e',grass2:'#4f6d3a',trail:'#e9cf9a',trail2:'#c9a86a',cloud:'#fbd3b0',stars:false,orbY:.82},
+    '2':{sky:['#0b0d24','#11143a','#191d4f','#232a63','#2f3a78'],orb:'#f3eedd',hill:'#0a0c1e',water:'#141a44',spark:'#3e4c9a',bridge:'#b8382c',bridge2:'#6e231e',light:'#ffd75a',stone:'#cfd3e6',stone2:'#8d93b3',dark:'#1a1d3a',tree:'#0a0c1e',grass:'#1d3a3a',grass2:'#15292c',trail:'#5a5470',trail2:'#3f3a55',cloud:'#2a3166',stars:true,orbY:.3},
+    '3':{sky:['#9cc9ee','#b5d8f3','#cde6f7','#e3f1fa','#f4f9fc'],orb:'#fff6c9',hill:'#7f9aa8',water:'#5a9fd6',spark:'#cfe8fb',bridge:'#c8402c',bridge2:'#96301f',stone:'#f2ecdc',stone2:'#cfc6ad',dark:'#49505c',tree:'#3f7a4c',grass:'#86bf6a',grass2:'#69a552',trail:'#ead9a6',trail2:'#cbb67c',cloud:'#ffffff',stars:false,orbY:.3}
+  };
+  var SP={b:'#2850a8',h:'#2a2630',s:'#f8c898',k:'#2a2630',y:'#f8b800',n:'#203060',r:'#d03838'};
+  var head=["....bbbbbb....","...bbbbbbbb...","...bbbbbbbbbbb","...hsssssss...","...hssssksss..","....sssssss...","....yyyyyy...."];
+  var FR=[
+    head.concat([".ssyyyyyyyy...","...yyyyyyyyss.","...yyyyyyyy...","...nnnnnnnn...","..nnn....nnn..",".ss.......ss..","ss.........ss.","rr.........rrr"]),
+    head.concat(["...yyyyyyyyss.",".ssyyyyyyyy...","...yyyyyyyy...","...nnnnnnnn...","....nnnnnn....",".....ssss.....","....ss..ss....","...rrr..rr...."])
+  ];
+  var home=document.getElementById('v-home'),cv=document.getElementById('scene'),cx=cv.getContext('2d'),hud=home.querySelector('.hud');
+  var pal='1',tick=0,loop=null,px=4,rb=30;
+  function r(x,y,w,h,c){if(w<=0||h<=0)return;cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+  function sprite(rows,x,y,k){for(var j=0;j<rows.length;j++)for(var i=0;i<rows[j].length;i++){var c=rows[j].charAt(i);if(c!=='.')r(x+i*k,y+j*k,k,k,SP[c])}}
+  function disc(cx0,cy0,rad,c){for(var y=-rad;y<=rad;y++){var w=Math.round(Math.sqrt(rad*rad-y*y));r(cx0-w,cy0+y,w*2,1,c)}}
+  function size(){
+    var b=home.getBoundingClientRect();if(!b.width||!b.height)return;
+    px=Math.max(3,Math.min(6,Math.round(b.width/250)));
+    cv.width=Math.ceil(b.width/px);cv.height=Math.ceil(b.height/px);
+    var h=hud.getBoundingClientRect();
+    rb=Math.ceil((b.bottom-h.top+10)/px);
+  }
+  function draw(){
+    var t=tick,C=PAL[pal],W=cv.width,H=cv.height,Hs=Math.max(48,H-rb),hz=Math.round(Hs*.6),gy=Math.round(Hs*.74),i,x,y,n=C.sky.length;
+    for(i=0;i<n;i++)r(0,Math.round(hz*i/n),W,Math.ceil(hz/n)+1,C.sky[i]);
+    if(C.stars)for(i=0;i<46;i++){if((i+t)%9===0)continue;r((i*53+7)%W,(i*29)%Math.max(4,hz-8),1,1,'#f3eedd')}
+    disc(Math.round(W*.63),Math.round(hz*C.orbY),Math.max(3,Math.round(Hs*.07)),C.orb);
+    for(i=0;i<3;i++){x=((i*W*.41+(calm?0:t*.25))%(W+30))-30;y=Math.round(hz*(.14+i*.13));r(x,y,16,3,C.cloud);r(x+3,y-2,9,2,C.cloud);r(x+6,y+3,12,1,C.cloud)}
+    var hw=W*.36,hc=W*.86;
+    function hR(xx){var d=Math.abs(xx-hc)/hw;return d>=1?0:Math.round(Hs*.13*Math.cos(d*Math.PI/2))}
+    for(x=0;x<W;x++){
+      var d=x/(W*.24),a=d>=1?0:Math.round(Hs*.15*Math.cos(d*Math.PI/2)),b=hR(x),m=Math.max(a,b);
+      if(m>0)r(x,hz-m,1,m,C.hill);
+    }
+    r(0,hz,W,gy-hz,C.water);
+    for(y=hz+2;y<gy-1;y+=3)for(x=((y*7)%11);x<W;x+=13)r(x,y,3,1,C.spark);
+    var dk=hz-3,x1=Math.round(W*.15),x2=Math.round(W*.47),xe=Math.round(W*.61),th=Math.round(Hs*.4),top=hz-th,lw=W>200?2:1,u,cy;
+    for(x=0;x<=xe;x++){
+      if(x<x1){u=x/x1;cy=dk-2-(dk-2-top)*u*u}
+      else if(x<=x2){u=(x-x1)/(x2-x1);cy=top+(th-8)*4*u*(1-u)}
+      else{u=(x-x2)/(xe-x2);cy=top+(dk-1-top)*(1-(1-u)*(1-u))}
+      cy=Math.round(cy);r(x,cy,1,1,C.bridge);
+      if(x%3===0)for(y=cy+2;y<dk;y+=2)r(x,y,1,1,C.bridge2);
+      if(C.light&&x%7===3)r(x,cy-1,1,1,C.light);
+    }
+    r(0,dk,xe,2,C.bridge);r(0,dk+2,xe,1,C.bridge2);
+    [x1,x2].forEach(function(tx){
+      r(tx-3,top-1,6,1,C.bridge);r(tx-3,top,lw,hz+3-top,C.bridge);r(tx+3-lw,top,lw,hz+3-top,C.bridge);
+      for(var yy=top+2;yy<dk-2;yy+=Math.max(4,Math.round(th/5)))r(tx-3,yy,6,1,C.bridge2);
+      if(C.light)r(tx-1,top-3,2,2,C.light);
+    });
+    var cm=Math.round(W*.82),tw=W>200?8:6,base=hz-hR(cm)+1,tt=Math.min(Math.round(Hs*.46),base-12),ts=base-tt,hx=cm-tw/2;
+    r(hx,ts,tw,tt,C.stone);r(hx+tw-2,ts,2,tt,C.stone2);r(hx-1,ts,tw+2,1,C.stone2);r(hx-1,ts+7,tw+2,1,C.stone2);
+    for(i=0;i<3;i++)r(hx+1+i*Math.floor((tw-1)/3),ts+2,1,4,C.dark);
+    r(cm-1,ts+10,2,2,C.dark);
+    for(y=ts+17;y<base-4;y+=7)r(cm-1,y,1,3,C.stone2);
+    r(hx+1,ts-2,tw-2,2,C.stone);r(hx+2,ts-4,tw-4,2,C.stone2);r(cm-1,ts-7,2,3,C.stone);r(cm,ts-9,1,2,C.stone2);r(hx,ts-2,1,2,C.stone2);r(hx+tw-1,ts-2,1,2,C.stone2);
+    [cm-13,cm-8,cm+7,cm+12].forEach(function(tx,j){var by=hz-hR(tx)+1;r(tx,by-5-j%2,5,5+j%2,C.tree);r(tx+1,by-7-j%2,3,2,C.tree)});
+    var ty=Math.round(Hs*.84);
+    r(0,gy,W,H-gy,C.grass);r(0,gy,W,1,C.grass2);
+    for(i=0;i<16;i++){x=(((i*37-t*2)%W)+W)%W;r(x,gy+2+(i*5)%Math.max(2,ty-gy-3),2,1,C.grass2)}
+    r(0,ty,W,H-ty,C.trail);r(0,ty,W,1,C.trail2);
+    for(i=0;i<22;i++){x=(((i*29-t*4)%W)+W)%W;r(x,ty+2+(i*11)%Math.max(4,H-ty-3),2,1,C.trail2)}
+    var k=Hs>=70?3:2,f=calm?0:t%2,bob=f?-1:0,feet=Hs-2,sx=Math.round(W/2-7*k);
+    r(sx+2*k,feet,10*k,2,'rgba(30,26,40,.28)');
+    sprite(FR[f],sx,feet-15*k+bob,k);
+  }
+  function run(on){
+    clearInterval(loop);loop=null;
+    if(!on)return;
+    size();draw();
+    if(!calm)loop=setInterval(function(){tick++;draw()},150);
+  }
+  window.addEventListener('resize',function(){if(view==='home'){size();draw()}});
+
+  var pitch=document.getElementById('pitch'),full=pitch.textContent,typer=null;
+  function type(on){
+    clearInterval(typer);typer=null;pitch.textContent=full;
+    if(!on||calm)return;
+    var i=0;pitch.textContent='';
+    typer=setInterval(function(){i++;pitch.textContent=full.slice(0,i);if(i>=full.length){clearInterval(typer);typer=null}},20);
+  }
+
+  var views=['home','overview','deals','weekly'],view='home';
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(views.indexOf(h)<0)h='home';
+    view=h;
+    views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h)});
+    document.body.classList.toggle('at-home',h==='home');
+    document.querySelectorAll('.menu a').forEach(function(a){
+      var on=a.getAttribute('data-v')===h;
+      a.classList.toggle('on',on);
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    run(h==='home');type(h==='overview');
+  }
+  function color(p){
+    if(!PAL[p])p='1';
+    pal=p;document.body.setAttribute('data-p',p);
+    document.querySelectorAll('.pick button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p?'true':'false')});
+    if(view==='home')draw();
+  }
+  document.querySelectorAll('.pick button').forEach(function(b){
+    b.addEventListener('click',function(){var p=b.getAttribute('data-p');color(p);set('mw-color',p)});
+  });
+  window.addEventListener('hashchange',show);
+  color(get('mw-color')||'1');
+  show();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(view==='home'){size();draw()}});
+})();
+</script>
+</body>
+</html>
